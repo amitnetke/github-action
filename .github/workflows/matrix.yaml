@@ -1,5 +1,6 @@
 name: Matrix Build
-on: workflow_dispatch
+on: 
+  workflow_dispatch
 jobs:
   test:
     runs-on: $ {{matrix.os}}
@@ -9,11 +10,13 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         node-version: [18, 20, 21]
     steps:
-      - name: checkout
+      - name: Checkout
         users: action/checkout@v4
+        
       - name: Setup nodeJS ${{matrix.node-version}}
         uses: action/setup-node@v4
         with:
           node-version: ${{matrix.node-version}}
+          
       - name: build
         run: echo "build"
