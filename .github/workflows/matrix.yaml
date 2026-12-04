@@ -11,7 +11,7 @@ jobs:
         node-version: [18, 20, 21]
     steps:
       - name: Checkout
-        users: action/checkout@v4
+        uses: action/checkout@v4
         
       - name: Setup nodeJS ${{matrix.node-version}}
         uses: action/setup-node@v4
